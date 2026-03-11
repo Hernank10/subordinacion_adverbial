@@ -1,0 +1,82 @@
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 100px 0;
+    margin-bottom: 2rem;
+}
+
+.card {
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: none;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.flashcard {
+    min-height: 250px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.flashcard:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.heatmap-cell {
+    transition: all 0.3s;
+}
+
+.heatmap-cell:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+footer {
+    margin-top: auto;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+.badge {
+    font-size: 0.9em;
+    padding: 0.5em 1em;
+}
+
+.btn {
+    border-radius: 25px;
+    padding: 0.5em 2em;
+}
+
+.feedback-correct {
+    background-color: #d1e7dd;
+    border: 1px solid #badbcc;
+}
+
+.feedback-incorrect {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+}
+
+.navbar {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}

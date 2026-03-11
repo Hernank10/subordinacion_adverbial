@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Practicar{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="card-title">Práctica Interactiva</h4>
+                        <span class="badge bg-success" id="scoreDisplay">Puntuación: 0</span>
+                    </div>
+                    
+                    <div class="text-center mb-4">
+                        <h3 id="oracionEjemplo">{{ ejemplos[0].oracion }}</h3>
+                        <span class="badge bg-primary mt-2" id="categoriaEjemplo">{{ ejemplos[0].categoria }}</span>
+                    </div>
+                    
+                    <form id="practiceForm">
+                        <div class="mb-3">
+                            <label class="form-label">Antecedente:</label>
+                            <input type="text" class="form-control" id="antecedente" required>
+                            <div class="form-text">¿A qué concepto se refiere la subordinada?</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Sustitución por adverbio:</label>
+                            <input type="text" class="form-control" id="sustitucion" required>
+                            <div class="form-text">¿Qué adverbio puede reemplazar a la subordinada?</div>
+                        </div>
+                        
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">Verificar</button>
+                            <button type="button" class="btn btn-outline-secondary" id="skipBtn">Saltar</button>
+                        </div>
+                    </form>
+                    
+                    <div id="feedback" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const ejemplos = {{ ejemplos|tojson }};
+    let currentIndex = 0;
+    let score = 0;
+    let currentEjemplo = ejemplos[currentIndex];
+    
+    document.getElementById('practiceForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const antecedente = document.getElementById('antecedente').value;
+        const sustitucion = document.getElementById('sustitucion').value;
+        
+        const response = await fetch('/api/verificar', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                ejemplo_id: currentEjemplo.id,
+                antecedente: antecedente,
+                sustitucion: sustitucion
+            })
+        });
+        
+        const data = await response.json();
+        
+        let feedbackHTML = '';
+        if (data.correcto) {
+            score += 2;
+            feedbackHTML = `
+                <div class="alert alert-success">
+                    <i class="bi bi-check-circle-fill"></i> ¡Correcto! +2 puntos
+                </div>
+            `;
+        } else {
+            feedbackHTML = `
+                <div class="alert alert-danger">
+                    <i class="bi bi-x-circle-fill"></i> Respuesta correcta:<br>
+                    <strong>Antecedente:</strong> ${data.antecedente_correcto}<br>
+                    <strong>Sustitución:</strong> ${data.sustitucion_correcta}
+                </div>
+            `;
+        }
+        
+        document.getElementById('feedback').innerHTML = feedbackHTML;
+        document.getElementById('scoreDisplay').textContent = `Puntuación: ${score}`;
+        
+        setTimeout(() => {
+            currentIndex = (currentIndex + 1) % ejemplos.length;
+            currentEjemplo = ejemplos[currentIndex];
+            document.getElementById('oracionEjemplo').textContent = currentEjemplo.oracion;
+            document.getElementById('categoriaEjemplo').textContent = currentEjemplo.categoria;
+            document.getElementById('practiceForm').reset();
+            document.getElementById('feedback').innerHTML = '';
+        }, 2000);
+    });
+    
+    document.getElementById('skipBtn').addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % ejemplos.length;
+        currentEjemplo = ejemplos[currentIndex];
+        document.getElementById('oracionEjemplo').textContent = currentEjemplo.oracion;
+        document.getElementById('categoriaEjemplo').textContent = currentEjemplo.categoria;
+        document.getElementById('practiceForm').reset();
+        document.getElementById('feedback').innerHTML = '';
+    });
+</script>
+{% endblock %}

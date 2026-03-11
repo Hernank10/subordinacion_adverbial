@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}100 Ejercicios{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="text-center mb-4">100 Ejercicios de Práctica</h1>
+    
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title">Filtros</h5>
+                    <div class="mb-3">
+                        <label class="form-label">Categoría</label>
+                        <select class="form-select" id="categoriaFiltro">
+                            <option value="">Todas</option>
+                            <option value="Lugar">Lugar</option>
+                            <option value="Tiempo">Tiempo</option>
+                            <option value="Modo">Modo</option>
+                            <option value="Comparación">Comparación</option>
+                            <option value="Consecutivas">Consecutivas</option>
+                            <option value="Concesivas">Concesivas</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Buscar</label>
+                        <input type="text" class="form-control" id="buscarInput" placeholder="Palabra clave...">
+                    </div>
+                    <button class="btn btn-primary w-100" id="filtrarBtn">Aplicar Filtros</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            <div class="row" id="ejerciciosContainer">
+                {% for ejercicio in ejercicios %}
+                <div class="col-md-6 mb-3 ejercicio-card" data-categoria="{{ ejercicio.categoria }}" data-id="{{ ejercicio.id }}">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <span class="badge bg-primary mb-2">{{ ejercicio.categoria }}</span>
+                            <p class="card-text">{{ ejercicio.oracion }}</p>
+                            <button class="btn btn-sm btn-outline-primary" onclick="mostrarModal({{ ejercicio.id }})">
+                                Practicar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="practicaModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Practicar Ejercicio</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <h5 id="modalOracion" class="text-center mb-3"></h5>
+                <p id="modalExplicacion" class="text-muted small"></p>
+                
+                <div class="mb-3">
+                    <label class="form-label">Antecedente:</label>
+                    <input type="text" class="form-control" id="modalAntecedente">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Sustitución:</label>
+                    <input type="text" class="form-control" id="modalSustitucion">
+                </div>
+                <div id="modalFeedback" class="mt-3"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary" id="modalVerificar">Verificar</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    let currentEjercicioId = null;
+    
+    function mostrarModal(id) {
+        currentEjercicioId = id;
+        fetch(`/api/ejercicio/${id}`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('modalOracion').textContent = data.oracion;
+                document.getElementById('modalExplicacion').textContent = data.explicacion || '';
+                document.getElementById('modalAntecedente').value = '';
+                document.getElementById('modalSustitucion').value = '';
+                document.getElementById('modalFeedback').innerHTML = '';
+                new bootstrap.Modal(document.getElementById('practicaModal')).show();
+            });
+    }
+    
+    document.getElementById('modalVerificar').addEventListener('click', async () => {
+        const antecedente = document.getElementById('modalAntecedente').value;
+        const sustitucion = document.getElementById('modalSustitucion').value;
+        
+        const response = await fetch('/api/verificar', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                ejemplo_id: currentEjercicioId,
+                antecedente: antecedente,
+                sustitucion: sustitucion
+            })
+        });
+        
+        const data = await response.json();
+        
+        let feedbackClass = data.correcto ? 'alert-success' : 'alert-danger';
+        let feedbackHTML = `
+            <div class="alert ${feedbackClass}">
+                <strong>${data.correcto ? '✓ Correcto!' : '✗ Incorrecto'}</strong><br>
+                <strong>Antecedente correcto:</strong> ${data.antecedente_correcto}<br>
+                <strong>Sustitución correcta:</strong> ${data.sustitucion_correcta}
+            </div>
+        `;
+        document.getElementById('modalFeedback').innerHTML = feedbackHTML;
+    });
+    
+    document.getElementById('filtrarBtn').addEventListener('click', () => {
+        const categoria = document.getElementById('categoriaFiltro').value;
+        const busqueda = document.getElementById('buscarInput').value.toLowerCase();
+        
+        document.querySelectorAll('.ejercicio-card').forEach(card => {
+            const cardCategoria = card.dataset.categoria;
+            const cardText = card.querySelector('.card-text').textContent.toLowerCase();
+            let mostrar = true;
+            
+            if (categoria && cardCategoria !== categoria) mostrar = false;
+            if (busqueda && !cardText.includes(busqueda)) mostrar = false;
+            
+            card.style.display = mostrar ? 'block' : 'none';
+        });
+    });
+</script>
+{% endblock %}

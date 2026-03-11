@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="hero-section text-center py-5 bg-primary text-white">
+    <div class="container">
+        <h1 class="display-4 mb-4">Domina la Subordinación Adverbial</h1>
+        <p class="lead mb-4">Aprende, practica y domina las oraciones subordinadas adverbiales en español</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{{ url_for('main.teoria') }}" class="btn btn-light btn-lg">Aprender Teoría</a>
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('practice.practicar') }}" class="btn btn-outline-light btn-lg">Practicar Ahora</a>
+            {% else %}
+            <a href="{{ url_for('auth.registro') }}" class="btn btn-outline-light btn-lg">Registrarse</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="container my-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-book display-1 text-primary"></i>
+                    <h3>Aprende</h3>
+                    <p>Conceptos claros y ejemplos prácticos de cada tipo de subordinación adverbial</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-pencil-square display-1 text-success"></i>
+                    <h3>Practica</h3>
+                    <p>100 ejercicios interactivos con retroalimentación inmediata</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-graph-up display-1 text-warning"></i>
+                    <h3>Progresa</h3>
+                    <p>Seguimiento detallado de tu aprendizaje y logros</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Tipos de Subordinación Adverbial</h2>
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-geo-alt fs-1 me-3 text-primary"></i>
+                    <div>
+                        <h5>Lugar</h5>
+                        <p>donde, adonde, de donde</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-clock fs-1 me-3 text-success"></i>
+                    <div>
+                        <h5>Tiempo</h5>
+                        <p>cuando, mientras, antes de que</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="d-flex align-items-center">
+                    <i class="bi bi-gear fs-1 me-3 text-warning"></i>
+                    <div>
+                        <h5>Modo</h5>
+                        <p>como, según, conforme</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

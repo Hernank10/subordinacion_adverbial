@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}Flashcards{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="text-center mb-4">Flashcards de Estudio</h1>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <span class="badge bg-primary" id="cardCounter">Tarjeta 1 de {{ flashcards|length }}</span>
+                    </div>
+                    
+                    <div id="flashcard" class="flashcard text-center p-5 mb-4" 
+                         style="min-height: 250px; cursor: pointer; background: #f8f9fa; border-radius: 10px;">
+                        <h3 id="cardPregunta">{{ flashcards[0].pregunta if flashcards else 'No hay flashcards' }}</h3>
+                        <p id="cardRespuesta" class="mt-4 d-none">{{ flashcards[0].respuesta if flashcards else '' }}</p>
+                        <p id="cardConsejo" class="text-muted mt-3 d-none">{{ flashcards[0].consejo if flashcards else '' }}</p>
+                    </div>
+                    
+                    <div class="text-center mb-3">
+                        <button class="btn btn-info" id="flipBtn">Voltear Tarjeta</button>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <button class="btn btn-outline-primary" id="prevBtn" {% if flashcards|length <= 1 %}disabled{% endif %}>
+                            <i class="bi bi-arrow-left"></i> Anterior
+                        </button>
+                        <span id="categoryBadge" class="badge bg-secondary">{{ flashcards[0].categoria if flashcards else '' }}</span>
+                        <button class="btn btn-outline-primary" id="nextBtn" {% if flashcards|length <= 1 %}disabled{% endif %}>
+                            Siguiente <i class="bi bi-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const flashcards = {{ flashcards|tojson }};
+    let currentIndex = 0;
+    let showingAnswer = false;
+    
+    function updateCard() {
+        const card = flashcards[currentIndex];
+        document.getElementById('cardCounter').textContent = `Tarjeta ${currentIndex + 1} de ${flashcards.length}`;
+        document.getElementById('cardPregunta').textContent = card.pregunta;
+        document.getElementById('cardRespuesta').textContent = card.respuesta;
+        document.getElementById('cardConsejo').textContent = card.consejo || '';
+        document.getElementById('categoryBadge').textContent = card.categoria;
+        
+        document.getElementById('cardRespuesta').classList.add('d-none');
+        document.getElementById('cardConsejo').classList.add('d-none');
+        showingAnswer = false;
+    }
+    
+    function flipCard() {
+        if (showingAnswer) {
+            document.getElementById('cardRespuesta').classList.add('d-none');
+            document.getElementById('cardConsejo').classList.add('d-none');
+        } else {
+            document.getElementById('cardRespuesta').classList.remove('d-none');
+            if (flashcards[currentIndex].consejo) {
+                document.getElementById('cardConsejo').classList.remove('d-none');
+            }
+        }
+        showingAnswer = !showingAnswer;
+    }
+    
+    document.getElementById('flashcard').addEventListener('click', flipCard);
+    document.getElementById('flipBtn').addEventListener('click', flipCard);
+    
+    document.getElementById('prevBtn').addEventListener('click', () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateCard();
+        }
+    });
+    
+    document.getElementById('nextBtn').addEventListener('click', () => {
+        if (currentIndex < flashcards.length - 1) {
+            currentIndex++;
+            updateCard();
+        }
+    });
+    
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+            document.getElementById('prevBtn').click();
+        } else if (e.key === 'ArrowRight') {
+            document.getElementById('nextBtn').click();
+        } else if (e.key === ' ' || e.key === 'Space') {
+            e.preventDefault();
+            flipCard();
+        }
+    });
+</script>
+{% endblock %}

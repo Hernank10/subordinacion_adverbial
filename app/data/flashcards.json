@@ -1,0 +1,86 @@
+[
+  {
+    "id": 1,
+    "categoria": "Lugar",
+    "pregunta": "¿Qué tipo de subordinada introduce 'donde'?",
+    "respuesta": "Subordinada adverbial de lugar",
+    "consejo": "Indica ubicación espacial - responde a la pregunta ¿dónde?"
+  },
+  {
+    "id": 2,
+    "categoria": "Tiempo",
+    "pregunta": "¿Qué tipo de subordinada introduce 'cuando'?",
+    "respuesta": "Subordinada adverbial de tiempo",
+    "consejo": "Indica momento temporal - responde a la pregunta ¿cuándo?"
+  },
+  {
+    "id": 3,
+    "categoria": "Modo",
+    "pregunta": "¿Qué tipo de subordinada introduce 'como'?",
+    "respuesta": "Subordinada adverbial de modo",
+    "consejo": "Indica la manera de hacer algo - responde a ¿cómo?"
+  },
+  {
+    "id": 4,
+    "categoria": "Comparación",
+    "pregunta": "¿Qué tipo de subordinada usa 'más... que'?",
+    "respuesta": "Subordinada adverbial comparativa",
+    "consejo": "Establece comparaciones de superioridad, igualdad o inferioridad"
+  },
+  {
+    "id": 5,
+    "categoria": "Consecutivas",
+    "pregunta": "¿Qué tipo de subordinada usa 'tanto... que'?",
+    "respuesta": "Subordinada adverbial consecutiva",
+    "consejo": "Expresa la consecuencia de una acción"
+  },
+  {
+    "id": 6,
+    "categoria": "Concesivas",
+    "pregunta": "¿Qué tipo de subordinada introduce 'aunque'?",
+    "respuesta": "Subordinada adverbial concesiva",
+    "consejo": "Expresa un obstáculo que no impide la acción principal"
+  },
+  {
+    "id": 7,
+    "categoria": "Tiempo",
+    "pregunta": "¿Cuál es la función de la subordinada de tiempo?",
+    "respuesta": "Indica tiempo en la oración",
+    "consejo": "Busca palabras como 'cuando' para identificarla"
+  },
+  {
+    "id": 8,
+    "categoria": "Modo",
+    "pregunta": "¿Cuál es la función de la subordinada de modo?",
+    "respuesta": "Indica modo en la oración",
+    "consejo": "Busca palabras como 'como' para identificarla"
+  },
+  {
+    "id": 9,
+    "categoria": "Comparación",
+    "pregunta": "¿Cuál es la función de la subordinada de comparación?",
+    "respuesta": "Indica comparación en la oración",
+    "consejo": "Busca palabras como 'más... que' para identificarla"
+  },
+  {
+    "id": 10,
+    "categoria": "Consecutivas",
+    "pregunta": "¿Cuál es la función de la subordinada de consecutivas?",
+    "respuesta": "Indica consecutivas en la oración",
+    "consejo": "Busca palabras como 'tanto... que' para identificarla"
+  },
+  {
+    "id": 11,
+    "categoria": "Concesivas",
+    "pregunta": "¿Cuál es la función de la subordinada de concesivas?",
+    "respuesta": "Indica concesivas en la oración",
+    "consejo": "Busca palabras como 'aunque' para identificarla"
+  },
+  {
+    "id": 12,
+    "categoria": "Lugar",
+    "pregunta": "¿Cuál es la función de la subordinada de lugar?",
+    "respuesta": "Indica lugar en la oración",
+    "consejo": "Busca palabras como 'donde' para identificarla"
+  }
+]
